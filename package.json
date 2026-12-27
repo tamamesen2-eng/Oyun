@@ -1,0 +1,25 @@
+{
+ "name": "the-weeping-house",
+ "version": "1.1.0",
+ "type": "module",
+ "engines": {
+  "node": ">=22"
+ },
+ "scripts": {
+  "build": "node scripts/build.mjs",
+  "prestart": "npm run build",
+  "start": "node server.js",
+  "build:app": "node scripts/build.mjs --app && cap sync android",
+  "android:add": "node scripts/build.mjs --app && cap add android && node scripts/android.mjs"
+ },
+ "dependencies": {
+  "express": "4.21.2",
+  "socket.io": "4.8.1",
+  "three": "0.160.0"
+ },
+ "devDependencies": {
+  "@capacitor/android": "^8.0.0",
+  "@capacitor/cli": "^8.0.0",
+  "@capacitor/core": "^8.0.0"
+ }
+}

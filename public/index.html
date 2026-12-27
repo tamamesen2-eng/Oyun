@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><link rel="manifest" href="manifest.webmanifest"><title>The Weeping House</title>
+<style>
+body{margin:0;background:#05070b;color:#c9d1dc;font:15px Georgia,serif;overflow:hidden}canvas{display:block}
+#menu{position:fixed;inset:0;overflow:auto;padding:6vh 8vw;background:#05070be8}h1{font-weight:400;font-size:44px;margin:0 0 20px}
+input,select,button{font:inherit;background:#111a27;color:inherit;border:1px solid #3a4a62;padding:6px 10px;margin:3px}label{display:block}
+#hud{position:fixed;left:16px;bottom:16px;white-space:pre-line;pointer-events:none}#msg{position:fixed;top:20%;width:100%;text-align:center;font-size:22px;pointer-events:none}
+#fx,#grain{position:fixed;inset:0;pointer-events:none}#fx{box-shadow:inset 0 0 180px 60px #000}
+#grain{opacity:.09;background:repeating-radial-gradient(circle at 17% 31%,#fff 0 .6px,transparent .7px 3px)}
+canvas{touch-action:none}body{user-select:none;-webkit-user-select:none}
+#pad{display:none;position:fixed;right:calc(16px + env(safe-area-inset-right));bottom:16px;gap:10px}#pad button{width:68px;height:68px;border-radius:50%;opacity:.6;touch-action:none}#pad .down{background:#3a4a62}
+#rotate{display:none;position:fixed;inset:0;background:#05070b;place-content:center;z-index:9}
+@media(pointer:coarse){.ingame #pad{display:flex}#hud{top:12px;bottom:auto}}
+@media(pointer:coarse) and (orientation:portrait){.ingame #rotate{display:grid}}
+</style>
+<div id="pad"><button id="bCrouch">Eğil</button><button id="bRun">Koş</button><button id="bUse">Kullan</button></div><div id="rotate">Telefonu yan çevir</div>
+<div id="fx"></div><div id="grain"></div><div id="hud"></div><div id="msg"></div>
+<div id="menu"><h1>The Weeping House</h1>
+<div id="entry"><input id="name" placeholder="Your name"> <button id="create">Create room</button> <input id="code" placeholder="Room code"> <button id="join">Join room</button></div>
+<div id="room" hidden><h2 id="title"></h2><button id="invite">Copy invite link</button><ul id="list"></ul>
+<label><input type="checkbox" id="want096"> I want to play the monster</label><div id="settings"></div><button id="start">Start game</button></div>
+<label>Your brightness <input type="range" id="bright" min="0.5" max="2" step="0.1" value="1"></label>
+<p>WASD move, Shift sprint, C crouch, E use. Do not look at its face.</p>
+<small>Monster inspired by SCP-096 from the SCP Wiki, CC BY-SA 3.0. This game is shared under the same licence.</small></div>
+<script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script>
+<script src="config.js"></script><script src="vendor/socket.io.min.js"></script><script type="module" src="client.js"></script>
